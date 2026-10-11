@@ -1,0 +1,28 @@
+import express from 'express';
+import cors from 'cors';
+import notesRouter from './routes/notes.routes';
+import { requestLogger, notFoundHandler, errorHandler } from './middleware';
+
+const app = express();
+
+app.use(cors({ origin: process.env.CORS_ORIGIN ?? 'http://localhost:4200' }));
+app.use(express.json());
+app.use(requestLogger);
+
+/** Health check — use this to verify backend is running */
+app.get('/api/health', (_req, res) => {
+  res.json({
+    success: true,
+    data: {
+      status: 'ok',
+      timestamp: new Date().toISOString(),
+    },
+  });
+});
+
+app.use('/api/notes', notesRouter);
+
+app.use(notFoundHandler);
+app.use(errorHandler);
+
+export default app;

@@ -1,0 +1,36 @@
+<div class="notes-page">
+  <header class="notes-header">
+    <div>
+      <h1>Notes</h1>
+      <p class="subtitle">Angular + Node.js training project</p>
+    </div>
+    <span class="health-badge" [class.offline]="healthStatus() === 'offline'">
+      Backend: {{ healthStatus() ?? 'checking...' }}
+    </span>
+  </header>
+
+  @if (loading()) {
+    <p class="status">Loading notes...</p>
+  }
+
+  @if (error()) {
+    <div class="error-box">
+      <p>{{ error() }}</p>
+      <button type="button" (click)="loadNotes()">Retry</button>
+    </div>
+  }
+
+  @if (!loading() && !error()) {
+    <ul class="notes-list">
+      @for (note of notes(); track note.id) {
+        <li class="note-card">
+          <h2>{{ note.title }}</h2>
+          <p>{{ note.content }}</p>
+          <time>{{ note.createdAt | date: 'medium' }}</time>
+        </li>
+      } @empty {
+        <li class="empty">No notes yet.</li>
+      }
+    </ul>
+  }
+</div>
