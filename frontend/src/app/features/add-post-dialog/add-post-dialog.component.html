@@ -1,0 +1,63 @@
+<p-dialog
+  header="Создать новый пост"
+  [visible]="visible()"
+  (visibleChange)="visible.set($event)"
+  [modal]="true"
+  [style]="{ width: '450px' }"
+  [draggable]="false"
+  [resizable]="false"
+  (onHide)="resetForm()">
+
+  <div class="post-form">
+    <!-- Поле ввода Title -->
+    <div class="field">
+      <label for="title" class="block-label">Заголовок</label>
+      <input
+        id="title"
+        type="text"
+        pInputText
+        [ngModel]="title()"
+        (ngModelChange)="title.set($event)"
+        placeholder="Введите тайтл поста"
+        class="w-full" />
+    </div>
+
+    <!-- Поле ввода Content -->
+    <div class="field">
+      <label for="content" class="block-label">Контент</label>
+
+
+      <input
+        id="content"
+        type="text"
+        pInputText
+        [ngModel]="content()"
+        (ngModelChange)="content.set($event)"
+        placeholder="Введите контент поста"
+        class="w-full" />
+    </div>
+
+    <!-- Кнопки -->
+    <div class="form-actions">
+      <button
+        pButton
+        type="button"
+        icon="pi pi-times"
+        severity="secondary"
+        [text]="true"
+        (click)="close()">
+        Отмена
+      </button>
+
+      <!-- Кнопка Сохранить -->
+      <button
+        pButton
+        type="button"
+        icon="pi pi-check"
+        [disabled]="isFormInvalid()"
+        (click)="submit()">
+        Сохранить
+      </button>
+    </div>
+  </div>
+</p-dialog>

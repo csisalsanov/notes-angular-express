@@ -2,7 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, map } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { ApiResponse, CreateNoteDto, Note } from '../models/note.model';
+import {ApiResponse, CreateNoteDto, LoginDto, Note} from '../models/note.model';
 
 @Injectable({ providedIn: 'root' })
 export class NotesService {
@@ -27,9 +27,13 @@ export class NotesService {
       .pipe(map((res) => res.data!));
   }
 
-  delete(id: string): Observable<Note> {
+  delete(id: number): Observable<Note> {
     return this.http
       .delete<ApiResponse<Note>>(`${this.baseUrl}/${id}`)
       .pipe(map((res) => res.data!));
+  }
+
+  login(dto: LoginDto) {
+    return this.http.post<ApiResponse<LoginDto>>(this.baseUrl, dto).pipe(map((res) => res.data ?? null))
   }
 }

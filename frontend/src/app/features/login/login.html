@@ -1,0 +1,95 @@
+<div class="login-wrapper">
+  <div class="login-card">
+
+    <!-- Логотип и приветствие -->
+    <div class="login-header">
+      <div class="logo-icon">
+        <i class="pi pi-lock"></i>
+      </div>
+      <h2>Добро пожаловать</h2>
+      <p>Пожалуйста, войдите в свой аккаунт</p>
+    </div>
+
+    <!-- Форма авторизации -->
+    <form class="login-form">
+
+      <!-- Поле Email / Логин -->
+      <div class="form-group">
+        <label for="username">Email или Логин</label>
+        <span class="p-input-icon-left">
+                    <i class="pi pi-envelope"></i>
+                    <input
+                      name="username"
+                      [(ngModel)]="username"
+                      pInputText
+                      id="username"
+                      type="text"
+                      placeholder="example@mail.com"
+                      class="p-inputtext-lg"
+                    />
+                </span>
+      </div>
+
+      <!-- Поле Пароль -->
+      <div class="form-group">
+        <div class="form-label-row">
+          <label for="password">Пароль</label>
+          @if (!isRegisterPageVisible()) {
+            <a class="forgot-password">Забыли пароль?</a>
+          }
+        </div>
+        <p-password
+          name="password"
+          [(ngModel)]="password"
+          id="password"
+          placeholder="••••••••"
+          [toggleMask]="true"
+          [feedback]="false"
+          inputStyleClass="p-inputtext-lg"
+        ></p-password>
+      </div>
+
+      <!-- Запомнить меня -->
+
+      <div class="form-options">
+        @if (!isRegisterPageVisible()) {
+          <div class="checkbox-container">
+            <p-checkbox id="remember" [binary]="true"></p-checkbox>
+            <label for="remember">Запомнить меня</label>
+          </div>
+        }
+        @if (isRegisterPageVisible()) {
+          <a (click)="returnToLogin()" class="register-link">Назад</a>
+        }
+      </div>
+
+      <!-- Кнопка Войти -->
+      @if (!isRegisterPageVisible()) {
+        <p-button
+          label="Войти"
+          icon="pi pi-sign-in"
+          iconPos="right"
+          styleClass="p-button-lg login-btn"
+          (click)="login()"
+        ></p-button>
+      }
+      @if (isRegisterPageVisible()) {
+        <p-button
+          label="Зарегистрироваться"
+          icon="pi pi-sign-in"
+          iconPos="right"
+          styleClass="p-button-lg login-btn"
+          (click)="register()"
+        ></p-button>
+      }
+    </form>
+
+    <!-- Ссылка на регистрацию -->
+    @if (!isRegisterPageVisible()) {
+      <div class="login-footer">
+        <span>Еще нет аккаунта? </span>
+        <a (click)="selectRegister()" class="register-link">Создать аккаунт</a>
+      </div>
+    }
+  </div>
+</div>

@@ -1,20 +1,24 @@
 import { Router, Request, Response } from 'express';
 import { notes, generateId } from '../data/notes.store';
 import { CreateNoteDto, UpdateNoteDto } from '../types/note.types';
+import {AuthenticatedRequest} from "../middleware/auth.middleware";
 
 const router = Router();
 
 /** GET /api/notes — list all notes */
-router.get('/', (_req: Request, res: Response) => {
-  res.json({ success: true, data: notes });
+router.get('/', (_req: AuthenticatedRequest, res: Response) => {
+  const userId = _req.user?.userId;
+  const userNotes = notes.filter((n) => n.userId === userId);
+  res.json({ success: true, data: userNotes });
 });
 
 /** GET /api/notes/:id — get one note */
-router.get('/:id', (req: Request, res: Response) => {
+router.get('/:id', (req: AuthenticatedRequest, res: Response) => {
+  const userId = req.user?.userId;
   const note = notes.find((n) => n.id === req.params.id);
 
-  if (!note) {
-    res.status(404).json({ success: false, message: 'Note not found' });
+  if (!note || note.userId !== userId) {
+    res.status(404).json({ success: false, message: 'Заметка не найдена' });
     return;
   }
 
@@ -22,7 +26,8 @@ router.get('/:id', (req: Request, res: Response) => {
 });
 
 /** POST /api/notes — create note */
-router.post('/', (req: Request, res: Response) => {
+router.post('/', (req: AuthenticatedRequest, res: Response) => {
+  const userId = req.user?.userId;
   const body = req.body as CreateNoteDto;
 
   if (!body.title?.trim()) {
@@ -32,6 +37,7 @@ router.post('/', (req: Request, res: Response) => {
 
   const note = {
     id: generateId(),
+    userId: userId!,
     title: body.title.trim(),
     content: body.content?.trim() ?? '',
     createdAt: new Date().toISOString(),
@@ -42,10 +48,11 @@ router.post('/', (req: Request, res: Response) => {
 });
 
 /** PUT /api/notes/:id — update note */
-router.put('/:id', (req: Request, res: Response) => {
+router.put('/:id', (req: AuthenticatedRequest, res: Response) => {
+  const userId = req.user?.userId;
   const index = notes.findIndex((n) => n.id === req.params.id);
 
-  if (index === -1) {
+  if (index === -1 ||  notes[index].userId !== userId) {
     res.status(404).json({ success: false, message: 'Note not found' });
     return;
   }
@@ -63,10 +70,11 @@ router.put('/:id', (req: Request, res: Response) => {
 });
 
 /** DELETE /api/notes/:id — delete note */
-router.delete('/:id', (req: Request, res: Response) => {
+router.delete('/:id', (req: AuthenticatedRequest, res: Response) => {
+  const userId = req.user?.userId;
   const index = notes.findIndex((n) => n.id === req.params.id);
 
-  if (index === -1) {
+  if (index === -1 ||  notes[index].userId !== userId) {
     res.status(404).json({ success: false, message: 'Note not found' });
     return;
   }

@@ -1,7 +1,9 @@
 import { Routes } from '@angular/router';
-import { NotesList } from './features/notes/notes-list/notes-list';
+import {Login} from './features/login/login';
+import {Main} from './features/main/main';
 
 export const routes: Routes = [
-  { path: '', component: NotesList },
+  { path: '', component: Login },
+  { path: 'main', component: Main },
   { path: '**', redirectTo: '' },
 ];

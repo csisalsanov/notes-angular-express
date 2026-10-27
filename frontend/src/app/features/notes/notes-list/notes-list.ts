@@ -1,9 +1,10 @@
-import { Component, inject, signal, OnInit } from '@angular/core';
+import {Component, inject, signal, OnInit, effect, computed} from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { NotesService } from '../../../core/services/notes.service';
 import { Note, ApiResponse } from '../../../core/models/note.model';
 import { environment } from '../../../../environments/environment';
+import {PostsStore} from '../../../store/posts/posts.store';
 
 @Component({
   selector: 'app-notes-list',
@@ -14,32 +15,30 @@ import { environment } from '../../../../environments/environment';
 export class NotesList implements OnInit {
   private readonly notesService = inject(NotesService);
   private readonly http = inject(HttpClient);
+  private readonly store = inject(PostsStore);
 
   notes = signal<Note[]>([]);
-  loading = signal(true);
+  loading = computed(() => this.store.isLoading());
   error = signal<string | null>(null);
   healthStatus = signal<string | null>(null);
 
+  constructor() {
+    effect(() => {
+      this.notes.set(this.store.items())
+    });
+  }
+
   ngOnInit(): void {
-    this.loadNotes();
+    this.loadPosts();
     this.checkHealth();
   }
 
-  loadNotes(): void {
-    this.loading.set(true);
-    this.error.set(null);
+  loadPosts(): void {
+    this.store.loadPosts();
+  }
 
-    this.notesService.getAll().subscribe({
-      next: (notes) => {
-        this.notes.set(notes);
-        this.loading.set(false);
-      },
-      error: (err) => {
-        this.error.set('Failed to load notes. Is the backend running on port 3000?');
-        this.loading.set(false);
-        console.error(err);
-      },
-    });
+  deletePost(id: number): void {
+    this.store.deletePost(id);
   }
 
   /** Quick check that Angular can reach the backend */

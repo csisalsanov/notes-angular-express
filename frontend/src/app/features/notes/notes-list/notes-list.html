@@ -13,20 +13,23 @@
     <p class="status">Loading notes...</p>
   }
 
-  @if (error()) {
-    <div class="error-box">
-      <p>{{ error() }}</p>
-      <button type="button" (click)="loadNotes()">Retry</button>
-    </div>
-  }
+<!--  @if (error()) {-->
+<!--    <div class="error-box">-->
+<!--      <p>{{ error() }}</p>-->
+<!--      <button type="button" (click)="loadPosts()">Retry</button>-->
+<!--    </div>-->
+<!--  }-->
 
-  @if (!loading() && !error()) {
+  @if (!loading()) {
     <ul class="notes-list">
       @for (note of notes(); track note.id) {
         <li class="note-card">
           <h2>{{ note.title }}</h2>
           <p>{{ note.content }}</p>
           <time>{{ note.createdAt | date: 'medium' }}</time>
+        </li>
+        <li>
+          <button (click)="deletePost(+note.id)">Delete Post</button>
         </li>
       } @empty {
         <li class="empty">No notes yet.</li>
