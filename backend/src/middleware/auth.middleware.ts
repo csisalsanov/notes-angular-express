@@ -1,34 +1,34 @@
 import { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
+import { config } from '../config';
+import { Note } from '../types/note.types';
 
 export interface AuthenticatedRequest extends Request {
-    user?: { userId: string; username: string };
+  user?: { userId: string; username: string };
+  note?: Note;
 }
 
-const JWT_SECRET = process.env.JWT_SECRET ?? 'super-secret-key-12345';
+export const authGuard = (req: AuthenticatedRequest, res: Response, next: NextFunction): void => {
+  const authHeader = req.headers.authorization;
 
-export const authGuard = (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
-    const authHeader = req.headers.authorization;
+  if (!authHeader || !authHeader.startsWith('Bearer ')) {
+    res.status(401).json({
+      success: false,
+      message: 'Authorization token is required',
+    });
+    return;
+  }
 
-    if (!authHeader || !authHeader.startsWith('Bearer ')) {
-        res.status(401).json({
-            success: false,
-            message: 'Доступ запрещен. Отсутствует токен авторизации.'
-        });
-        return;
-    }
-    const token = authHeader.split(' ')[1];
+  const token = authHeader.split(' ')[1];
 
-    try{
-        // 4. Записываем расшифрованные данные пользователя в объект запроса `req`
-        req.user =  jwt.verify(token, JWT_SECRET) as { userId: string; username: string };
-
-        next(); // Пропускаем запрос к заметкам
-    } catch(err) {
-        res.status(403).json({
-            success: false,
-            message: 'Недействительный или просроченный токен.'
-        });
-        return;
-    }
+  try {
+    req.user = jwt.verify(token, config.jwtSecret) as { userId: string; username: string };
+    next();
+  } catch {
+    // 401 signals the frontend interceptor to attempt a refresh-token flow.
+    res.status(401).json({
+      success: false,
+      message: 'Invalid or expired access token',
+    });
+  }
 };

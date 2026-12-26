@@ -1,4 +1,4 @@
-import { Request, Response, NextFunction } from 'express';
+import { NextFunction, Request, RequestHandler, Response } from 'express';
 
 export function requestLogger(req: Request, _res: Response, next: NextFunction): void {
   console.log(`[${new Date().toISOString()}] ${req.method} ${req.path}`);
@@ -23,4 +23,13 @@ export function errorHandler(
     success: false,
     message: err.message || 'Internal server error',
   });
+}
+
+/** Forwards rejected promises from async handlers to Express error middleware (Express 4). */
+export function asyncHandler(
+  handler: (req: Request, res: Response, next: NextFunction) => Promise<unknown>
+): RequestHandler {
+  return (req, res, next) => {
+    handler(req, res, next).catch(next);
+  };
 }

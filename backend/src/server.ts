@@ -1,12 +1,8 @@
-import dotenv from 'dotenv';
+import 'dotenv/config';
 import app from './app';
+import { config } from './config';
 
-dotenv.config();
-
-const PORT = Number(process.env.PORT) || 3000;
-
-app.listen(PORT, () => {
-  console.log(`Server running at http://localhost:${PORT}`);
-  console.log(`Health: http://localhost:${PORT}/api/health`);
-  console.log(`Notes:  http://localhost:${PORT}/api/notes`);
+app.listen(config.port, () => {
+  console.log(`Server running at http://localhost:${config.port}`);
+  console.log(`Health: http://localhost:${config.port}/api/health`);
 });

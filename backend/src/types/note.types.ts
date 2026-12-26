@@ -1,9 +1,10 @@
 export interface Note {
   id: string;
   title: string;
-  content: string;
+  content?: string;
   createdAt: string;
   userId: string
+  favourite: boolean;
 }
 
 export interface CreateNoteDto {
