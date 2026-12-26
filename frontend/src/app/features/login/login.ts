@@ -1,77 +1,76 @@
-import {Component, inject, signal} from '@angular/core';
-import {Password} from 'primeng/password';
-import {Checkbox} from 'primeng/checkbox';
-import {Button} from 'primeng/button';
-import {FormsModule} from '@angular/forms';
-import {InputTextModule} from 'primeng/inputtext';
-import {AuthService} from '../../core/auth/auth.service';
-import {Router} from '@angular/router';
+import { Component, inject, signal } from '@angular/core';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
+import { Password } from 'primeng/password';
+import { Button } from 'primeng/button';
+import { InputTextModule } from 'primeng/inputtext';
+import { AuthService } from '../../core/auth/auth.service';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [
-    Password,
-    Checkbox,
-    Button,
-    FormsModule,
-    InputTextModule,
-  ],
+  imports: [ReactiveFormsModule, Password, Button, InputTextModule],
   templateUrl: './login.html',
   styleUrl: './login.scss',
 })
 export class Login {
-  private authService = inject(AuthService);
-  private router = inject(Router); // <-- Внедряем Router
-  username = signal<string>('');
-  password = signal<string>('');
-  isRegisterPageVisible = signal<boolean>(false);
+  private readonly fb = inject(FormBuilder);
+  private readonly authService = inject(AuthService);
+  private readonly router = inject(Router);
 
-  constructor() {
+  readonly isRegisterPageVisible = signal(false);
+  readonly errorMessage = signal<string | null>(null);
 
-  }
-  login() {
-    const payload = {
-      username: this.username(),
-      password: this.password()
-    };
+  readonly form = this.fb.nonNullable.group({
+    username: ['', [Validators.required]],
+    password: ['', [Validators.required, Validators.minLength(6)]],
+  });
 
-    this.authService.login(payload).subscribe({
+  login(): void {
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      return;
+    }
+
+    this.errorMessage.set(null);
+    this.authService.login(this.form.getRawValue()).subscribe({
       next: (data) => {
-        if(data) {
+        if (data) {
           this.router.navigate(['/main']);
         }
       },
-      error: (err) => {
-        console.error('Ошибка входа', err);
-      }
+      error: () => this.errorMessage.set('Sign in failed. Check your credentials.'),
     });
-    console.log('Отправка данных на Node.js сервер:', payload);
   }
 
-  selectRegister():void {
+  register(): void {
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      return;
+    }
+
+    this.errorMessage.set(null);
+    this.authService.register(this.form.getRawValue()).subscribe({
+      next: (isSuccess) => {
+        if (!isSuccess) {
+          this.errorMessage.set('Registration failed.');
+          return;
+        }
+
+        this.isRegisterPageVisible.set(false);
+        this.form.controls.password.reset('');
+      },
+      error: () => this.errorMessage.set('Registration failed. Try another username.'),
+    });
+  }
+
+  selectRegister(): void {
+    this.errorMessage.set(null);
     this.isRegisterPageVisible.set(true);
   }
 
   returnToLogin(): void {
+    this.errorMessage.set(null);
     this.isRegisterPageVisible.set(false);
-  }
-
-  register(): void {
-    const payload = {
-      username: this.username(),
-      password: this.password()
-    };
-
-    this.authService.register(payload).subscribe({
-      next: (data) => {
-        if(data) {
-          this.router.navigate(['/main']);
-        }
-      },
-      error: (err) => {
-        console.error('Ошибка входа', err);
-      }
-    });
   }
 }

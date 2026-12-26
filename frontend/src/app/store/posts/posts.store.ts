@@ -1,9 +1,8 @@
-import { signalStore, withState, withMethods, patchState, withComputed } from '@ngrx/signals';
-import {computed, inject} from '@angular/core';
-import {NotesService} from '../../core/services/notes.service';
-import {Note} from '../../core/models/note.model';
+import { computed, inject } from '@angular/core';
+import { patchState, signalStore, withComputed, withMethods, withState } from '@ngrx/signals';
+import { NotesService } from '../../core/services/notes.service';
+import { Note } from '../../core/models/note.model';
 
-// 1. Определяем интерфейс сущности и состояния
 export interface Post {
   title: string;
   content: string;
@@ -15,40 +14,30 @@ export interface PostsState {
   isModalVisible: boolean;
 }
 
-// 2. Начальное состояние
 const initialState: PostsState = {
   items: [],
   isLoading: false,
-  isModalVisible: false
+  isModalVisible: false,
 };
 
-// 3. Создаем Signal Store
 export const PostsStore = signalStore(
-  { providedIn: 'root' }, // Стор доступен глобально как синглтон
-
-  // Инициализация состояния (автоматически создает сигналы store.items и store.isLoading)
+  { providedIn: 'root' },
   withState(initialState),
-
-  // Вычисляемые свойства (Селекторы на базе Сигналов)
   withComputed((store) => ({
     notesCount: computed(() => store.items().length),
   })),
-
-  // Методы для изменения состояния
   withMethods((store) => {
     const notesService = inject(NotesService);
 
-    const loadPosts = (): void => {
-      patchState(store, { isLoading: true });
-      notesService.getAll().subscribe((posts: Note[]) => {
-        patchState(store, { items: posts, isLoading: false });
-      });
-    };
-
     return {
-      loadPosts,
+      loadPosts(): void {
+        patchState(store, { isLoading: true });
+        notesService.getAll().subscribe((posts) => {
+          patchState(store, { items: posts, isLoading: false });
+        });
+      },
 
-      setIsModalVisible: (isModalVisible: boolean) => {
+      setIsModalVisible(isModalVisible: boolean): void {
         patchState(store, { isModalVisible });
       },
 
@@ -58,28 +47,28 @@ export const PostsStore = signalStore(
 
       createPost(post: Post): void {
         notesService.create(post).subscribe((newPost) => {
-          patchState(store, {
-                items: [...store.items(), newPost]
-              });
-
-          loadPosts()
+          patchState(store, { items: [newPost, ...store.items()] });
         });
       },
 
-      deletePost(id: number): void {
+      deletePost(id: string): void {
         notesService.delete(id).subscribe(() => {
+          patchState(store, { items: store.items().filter((note) => note.id !== id) });
+        });
+      },
+
+      toggleFavourite(id: string): void {
+        const current = store.items().find((note) => note.id === id);
+        if (!current) {
+          return;
+        }
+
+        notesService.toggleFavourite(id, !current.favourite).subscribe((updated) => {
           patchState(store, {
-            items: store.items().filter(note => +note.id !== id)
+            items: store.items().map((note) => (note.id === id ? updated : note)),
           });
         });
-      }
-    }
-
-    // addPost(title: string): void {
-    //   const newPost: Post = { id: Date.now(), title };
-    //   patchState(store, {
-    //     items: [...store.items(), newPost]
-    //   });
-    // },
+      },
+    };
   })
 );

@@ -1,13 +1,15 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners, provideZoneChangeDetection } from '@angular/core';
+import {
+  ApplicationConfig,
+  provideBrowserGlobalErrorListeners,
+  provideZoneChangeDetection,
+} from '@angular/core';
 import { provideRouter } from '@angular/router';
-import {provideHttpClient, withInterceptors} from '@angular/common/http';
-import Aura from '@primeng/themes/aura'
-
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { providePrimeNG } from 'primeng/config';
+import Aura from '@primeng/themes/aura';
+import { provideAnimations } from '@angular/platform-browser/animations';
 import { routes } from './app.routes';
-import {providePrimeNG} from 'primeng/config';
-import {provideAnimationsAsync} from '@angular/platform-browser/animations/async';
-import {provideAnimations} from '@angular/platform-browser/animations';
-import {authInterceptor} from './core/auth/interceptor';
+import { authInterceptor } from './core/auth/interceptor';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -19,10 +21,8 @@ export const appConfig: ApplicationConfig = {
     providePrimeNG({
       theme: {
         preset: Aura,
-        options: {
-          darkModeSelector: false // Отключает авто-темную тему
-        }
-      }
-    })
+        options: { darkModeSelector: false },
+      },
+    }),
   ],
 };

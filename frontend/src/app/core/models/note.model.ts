@@ -3,6 +3,7 @@ export interface Note {
   title: string;
   content: string;
   createdAt: string;
+  favourite: boolean;
 }
 
 export interface CreateNoteDto {
@@ -16,7 +17,7 @@ export interface ApiResponse<T> {
   message?: string;
 }
 
-export interface LoginDto {
-  email: string;
+export interface CredentialsDto {
+  username: string;
   password: string;
 }

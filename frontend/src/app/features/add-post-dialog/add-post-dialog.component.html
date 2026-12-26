@@ -1,5 +1,5 @@
 <p-dialog
-  header="Создать новый пост"
+  header="Create a note"
   [visible]="visible()"
   (visibleChange)="visible.set($event)"
   [modal]="true"
@@ -8,36 +8,35 @@
   [resizable]="false"
   (onHide)="resetForm()">
 
-  <div class="post-form">
-    <!-- Поле ввода Title -->
+  <form class="post-form" [formGroup]="form" (ngSubmit)="submit()">
     <div class="field">
-      <label for="title" class="block-label">Заголовок</label>
+      <label for="title" class="block-label">Title</label>
       <input
         id="title"
         type="text"
         pInputText
-        [ngModel]="title()"
-        (ngModelChange)="title.set($event)"
-        placeholder="Введите тайтл поста"
-        class="w-full" />
+        formControlName="title"
+        placeholder="Note title"
+      />
+      @if (form.controls.title.touched && form.controls.title.invalid) {
+        <small class="field-error">Title must be at least 3 characters.</small>
+      }
     </div>
 
-    <!-- Поле ввода Content -->
     <div class="field">
-      <label for="content" class="block-label">Контент</label>
-
-
+      <label for="content" class="block-label">Content</label>
       <input
         id="content"
         type="text"
         pInputText
-        [ngModel]="content()"
-        (ngModelChange)="content.set($event)"
-        placeholder="Введите контент поста"
-        class="w-full" />
+        formControlName="content"
+        placeholder="Note content"
+      />
+      @if (form.controls.content.touched && form.controls.content.invalid) {
+        <small class="field-error">Content is required.</small>
+      }
     </div>
 
-    <!-- Кнопки -->
     <div class="form-actions">
       <button
         pButton
@@ -46,18 +45,15 @@
         severity="secondary"
         [text]="true"
         (click)="close()">
-        Отмена
+        Cancel
       </button>
-
-      <!-- Кнопка Сохранить -->
       <button
         pButton
-        type="button"
+        type="submit"
         icon="pi pi-check"
-        [disabled]="isFormInvalid()"
-        (click)="submit()">
-        Сохранить
+        [disabled]="form.invalid">
+        Save
       </button>
     </div>
-  </div>
+  </form>
 </p-dialog>

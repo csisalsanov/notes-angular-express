@@ -1,19 +1,11 @@
 import { Component } from '@angular/core';
-import {Navigation} from '../navigation/navigation';
-import {NotesList} from '../notes/notes-list/notes-list';
-import {AddPostDialogComponent} from '../add-post-dialog/add-post-dialog';
+import { Navigation } from '../navigation/navigation';
+import { NotesList } from '../notes/notes-list/notes-list';
 
 @Component({
   selector: 'app-main',
-  imports: [
-    Navigation,
-    NotesList,
-    AddPostDialogComponent
-  ],
+  imports: [Navigation, NotesList],
   templateUrl: './main.html',
   styleUrl: './main.scss',
-  standalone: true
 })
-export class Main {
-
-}
+export class Main {}

@@ -28,9 +28,14 @@ app-add-post-dialog::ng-deep {
     gap: 12px;
     margin-top: 10px;
   }
+  .field-error {
+    color: #dc2626;
+    font-size: 12px;
+  }
+
   .p-dialog-mask.p-overlay-mask {
-    background-color: rgba(0, 0, 0, 0.65) !important; /* Корректируй 0.65 для нужной темноты */
-    backdrop-filter: blur(2px); /* Дополнительно: слегка размывает контент сзади */
+    background-color: rgba(0, 0, 0, 0.65) !important;
+    backdrop-filter: blur(2px);
   }
 }
 

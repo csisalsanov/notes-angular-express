@@ -1,47 +1,53 @@
-import {Component, inject, signal, OnInit, effect, computed} from '@angular/core';
-import { DatePipe } from '@angular/common';
+import { Component, OnInit, inject, signal } from '@angular/core';
+import { DatePipe, NgClass } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
-import { NotesService } from '../../../core/services/notes.service';
-import { Note, ApiResponse } from '../../../core/models/note.model';
+import { ApiResponse } from '../../../core/models/note.model';
 import { environment } from '../../../../environments/environment';
-import {PostsStore} from '../../../store/posts/posts.store';
+import { PostsStore } from '../../../store/posts/posts.store';
+import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
+import { ConfirmationModal } from '../../../shared/confirmation-modal/confirmation-modal';
 
 @Component({
   selector: 'app-notes-list',
-  imports: [DatePipe],
+  imports: [DatePipe, NgClass],
   templateUrl: './notes-list.html',
   styleUrl: './notes-list.scss',
+  providers: [DialogService],
 })
 export class NotesList implements OnInit {
-  private readonly notesService = inject(NotesService);
   private readonly http = inject(HttpClient);
   private readonly store = inject(PostsStore);
+  private readonly dialogService = inject(DialogService);
 
-  notes = signal<Note[]>([]);
-  loading = computed(() => this.store.isLoading());
-  error = signal<string | null>(null);
-  healthStatus = signal<string | null>(null);
-
-  constructor() {
-    effect(() => {
-      this.notes.set(this.store.items())
-    });
-  }
+  readonly notes = this.store.items;
+  readonly loading = this.store.isLoading;
+  readonly healthStatus = signal<string | null>(null);
+  private dialogRef: DynamicDialogRef | null = null;
 
   ngOnInit(): void {
-    this.loadPosts();
+    this.store.loadPosts();
     this.checkHealth();
   }
 
-  loadPosts(): void {
-    this.store.loadPosts();
+  addToFavourites(id: string): void {
+    this.store.toggleFavourite(id);
   }
 
-  deletePost(id: number): void {
-    this.store.deletePost(id);
+  deletePost(id: string): void {
+    this.dialogRef = this.dialogService.open(ConfirmationModal, {
+      header: 'Delete note',
+      width: '24rem',
+      modal: true,
+      closable: true,
+    });
+
+    this.dialogRef?.onClose.subscribe((confirmed: boolean) => {
+      if (confirmed) {
+        this.store.deletePost(id);
+      }
+    });
   }
 
-  /** Quick check that Angular can reach the backend */
   private checkHealth(): void {
     this.http
       .get<ApiResponse<{ status: string }>>(`${environment.apiUrl}/health`)

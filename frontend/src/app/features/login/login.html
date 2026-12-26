@@ -1,46 +1,35 @@
 <div class="login-wrapper">
   <div class="login-card">
-
-    <!-- Логотип и приветствие -->
     <div class="login-header">
       <div class="logo-icon">
         <i class="pi pi-lock"></i>
       </div>
-      <h2>Добро пожаловать</h2>
-      <p>Пожалуйста, войдите в свой аккаунт</p>
+      <h2>Welcome</h2>
+      <p>{{ isRegisterPageVisible() ? 'Create an account' : 'Sign in to your account' }}</p>
     </div>
 
-    <!-- Форма авторизации -->
-    <form class="login-form">
-
-      <!-- Поле Email / Логин -->
+    <form class="login-form" [formGroup]="form" (ngSubmit)="isRegisterPageVisible() ? register() : login()">
       <div class="form-group">
-        <label for="username">Email или Логин</label>
+        <label for="username">Username</label>
         <span class="p-input-icon-left">
-                    <i class="pi pi-envelope"></i>
-                    <input
-                      name="username"
-                      [(ngModel)]="username"
-                      pInputText
-                      id="username"
-                      type="text"
-                      placeholder="example@mail.com"
-                      class="p-inputtext-lg"
-                    />
-                </span>
+          <i class="pi pi-user"></i>
+          <input
+            formControlName="username"
+            pInputText
+            id="username"
+            type="text"
+            placeholder="Your username"
+            class="p-inputtext-lg"
+          />
+        </span>
       </div>
 
-      <!-- Поле Пароль -->
       <div class="form-group">
         <div class="form-label-row">
-          <label for="password">Пароль</label>
-          @if (!isRegisterPageVisible()) {
-            <a class="forgot-password">Забыли пароль?</a>
-          }
+          <label for="password">Password</label>
         </div>
         <p-password
-          name="password"
-          [(ngModel)]="password"
+          formControlName="password"
           id="password"
           placeholder="••••••••"
           [toggleMask]="true"
@@ -49,46 +38,42 @@
         ></p-password>
       </div>
 
-      <!-- Запомнить меня -->
+      @if (errorMessage()) {
+        <p class="login-error">{{ errorMessage() }}</p>
+      }
 
-      <div class="form-options">
-        @if (!isRegisterPageVisible()) {
-          <div class="checkbox-container">
-            <p-checkbox id="remember" [binary]="true"></p-checkbox>
-            <label for="remember">Запомнить меня</label>
-          </div>
-        }
-        @if (isRegisterPageVisible()) {
-          <a (click)="returnToLogin()" class="register-link">Назад</a>
-        }
-      </div>
+      @if (isRegisterPageVisible()) {
+        <div class="form-options">
+          <a (click)="returnToLogin()" class="register-link">Back to sign in</a>
+        </div>
+      }
 
-      <!-- Кнопка Войти -->
       @if (!isRegisterPageVisible()) {
         <p-button
-          label="Войти"
+          type="submit"
+          label="Sign in"
           icon="pi pi-sign-in"
           iconPos="right"
           styleClass="p-button-lg login-btn"
-          (click)="login()"
+          [disabled]="form.invalid"
         ></p-button>
       }
       @if (isRegisterPageVisible()) {
         <p-button
-          label="Зарегистрироваться"
+          type="submit"
+          label="Register"
           icon="pi pi-sign-in"
           iconPos="right"
           styleClass="p-button-lg login-btn"
-          (click)="register()"
+          [disabled]="form.invalid"
         ></p-button>
       }
     </form>
 
-    <!-- Ссылка на регистрацию -->
     @if (!isRegisterPageVisible()) {
       <div class="login-footer">
-        <span>Еще нет аккаунта? </span>
-        <a (click)="selectRegister()" class="register-link">Создать аккаунт</a>
+        <span>Don't have an account? </span>
+        <a (click)="selectRegister()" class="register-link">Create one</a>
       </div>
     }
   </div>

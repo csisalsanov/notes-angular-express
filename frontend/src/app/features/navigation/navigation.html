@@ -1,32 +1,15 @@
 <nav class="sidebar">
-  <!-- Кнопка добавления поста (вверху) -->
-  <button (click)="addPost()" class="nav-item btn-add-post" title="Add Post">
+  <button (click)="addPost()" class="nav-item btn-add-post" title="Add note">
     <span class="material-icons">add</span>
   </button>
 
-  <!-- Другие пункты меню -->
   <div class="nav-links">
     <section>
-      <a href="#" class="nav-item" title="All Posts">
-        <span class="material-icons">View All</span>
-      </a>
-      <a href="#" class="nav-item" title="Favorites">
-        <span class="material-icons">Favorite</span>
-      </a>
-      <a href="#" class="nav-item" title="Settings">
-        <span class="material-icons">Settings</span>
-      </a>
-    </section>
-    <section>
-      <a (click)="logout()" class="nav-item" style="flex: 3" href="#">
+      <a (click)="logout()" class="nav-item" title="Logout">
         <span>Logout</span>
       </a>
     </section>
   </div>
-
-
 </nav>
-
-<!-- Область для вывода списка постов -->
 
 <app-add-post-dialog [visible]="store.isModalVisible()"></app-add-post-dialog>

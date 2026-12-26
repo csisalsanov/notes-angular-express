@@ -100,3 +100,28 @@
   color: #94a3b8;
   padding: 2rem;
 }
+
+.note-card-header {
+  display: flex;
+  justify-content: space-between;
+}
+
+.like-button {
+  &.active {
+    background: #ead3e0;
+  }
+}
+
+.note-card-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.75rem;
+}
+
+.delete-button {
+  border: none;
+  background: none;
+  color: #dc2626;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
