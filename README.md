@@ -1,81 +1,85 @@
-# MEAN Training Project
+# Notes — Angular + Express Sample
 
-Pet-project для практики **Node.js + Express** в связке с **Angular**.
+A small full-stack TypeScript sample: an Angular 20 SPA talking to an Express REST API backed by MySQL.
+It covers reactive forms, a signal-based NgRx store, JWT access + rotating refresh tokens stored in an HttpOnly cookie, per-user note ownership checks, and unit/HTTP tests on both sides.
 
-## Структура
+Most of my production Angular work is in private enterprise repos, so this project is a clean, self-contained example of the patterns I use.
+
+## Stack
+
+- **Frontend:** Angular 20, TypeScript, Reactive Forms, `@ngrx/signals`, PrimeNG, RxJS
+- **Backend:** Node.js, Express 4, TypeScript, `mysql2`, `bcryptjs`, `jsonwebtoken`
+- **Tests:** Jest, `ng-mocks` (`MockBuilder`, `MockInstance`), `HttpTestingController`, `supertest`
+
+## Structure
 
 ```
-mean/
-├── backend/          # Node.js + Express + TypeScript
+notes-angular-express/
+├── backend/
+│   ├── schema.sql            # MySQL tables
 │   └── src/
-│       ├── routes/       # HTTP-роуты
-│       ├── middleware/   # middleware (логи, ошибки)
-│       ├── data/         # in-memory хранилище (позже → MongoDB)
-│       └── types/        # TypeScript-типы
-├── frontend/         # Angular
-│   └── src/app/
-│       ├── core/         # сервисы, модели
-│       └── features/     # компоненты по фичам
-└── TRAINING.md       # задания и прогресс
+│       ├── config.ts         # env-based configuration
+│       ├── data/             # MySQL stores and connection pool
+│       ├── middleware/       # JWT guard, note ownership, errors, async wrapper
+│       ├── routes/           # /api/auth and /api/notes
+│       ├── controllers/      # request handling for notes
+│       ├── services/         # note business logic
+│       └── __tests__/        # supertest + Jest route tests
+└── frontend/
+    └── src/app/
+        ├── core/             # auth service, HTTP interceptor, notes service, models
+        ├── features/         # login, notes list, create-note dialog, navigation
+        ├── shared/           # confirmation modal
+        └── store/            # NgRx signal store for notes
 ```
 
-## Быстрый старт
+## Setup
 
-### 1. Backend (терминал 1)
+Requires Node 20+ and MySQL 8+.
 
 ```bash
-cd backend
-npm install
-npm run dev
+# 1. Database
+mysql -u root -p < backend/schema.sql
+
+# 2. Backend
+cp backend/.env.example backend/.env   # set DB_PASSWORD and JWT secrets
+cd backend && npm install && npm run dev
+
+# 3. Frontend (second terminal)
+cd frontend && npm install && npm start
 ```
 
-Сервер: http://localhost:3000  
-Health check: http://localhost:3000/api/health  
-Notes API: http://localhost:3000/api/notes
+Frontend runs at http://localhost:4200, backend at http://localhost:3000.
+Register a user in the UI, then create, favourite and delete notes. All notes are scoped to the signed-in user.
 
-### 2. Frontend (терминал 2)
+## API
+
+| Method | URL                | Description                         |
+|--------|--------------------|-------------------------------------|
+| GET    | `/api/health`      | Health check                        |
+| POST   | `/api/auth/register` | Register a user                   |
+| POST   | `/api/auth/login`  | Issue access token + refresh cookie |
+| POST   | `/api/auth/refresh`| Rotate access & refresh tokens      |
+| POST   | `/api/auth/logout` | Clear the refresh token             |
+| GET    | `/api/notes`       | List the current user's notes       |
+| POST   | `/api/notes`       | Create a note                       |
+| GET    | `/api/notes/:id`   | Get one note (owner only)           |
+| PUT    | `/api/notes/:id`   | Update a note (owner only)          |
+| PATCH  | `/api/notes/:id`   | Set `favourite` (owner only)        |
+| DELETE | `/api/notes/:id`   | Delete a note (owner only)          |
+
+`/api/notes` requires `Authorization: Bearer <accessToken>`.
+
+## Tests
 
 ```bash
-cd frontend
-npm install
-npm start
+cd backend && npm test    # 8 tests — auth guard, validation, ownership, CRUD routes
+cd frontend && npm test   # 9 tests — components with ng-mocks, reactive forms, HTTP service
 ```
 
-Приложение: http://localhost:4200
-
-## API (уже работает)
-
-| Метод  | URL              | Описание        |
-|--------|------------------|-----------------|
-| GET    | /api/health      | Проверка сервера |
-| GET    | /api/notes       | Список заметок   |
-| GET    | /api/notes/:id   | Одна заметка     |
-| POST   | /api/notes       | Создать          |
-| PUT    | /api/notes/:id   | Обновить         |
-| DELETE | /api/notes/:id   | Удалить          |
-
-### Пример POST (Postman / curl)
+Backend tests mock the MySQL stores, and frontend tests mock HTTP, so both suites run without a database or a browser.
 
 ```bash
-curl -X POST http://localhost:3000/api/notes ^
-  -H "Content-Type: application/json" ^
-  -d "{\"title\":\"My note\",\"content\":\"Hello from Node.js\"}"
-```
-
-## Как тренироваться
-
-1. Открой `TRAINING.md` — там задания по этапам.
-2. Делай задание, пиши мне в чат: «сделал задание 1» — проверю код.
-3. Развиваем проект шаг за шагом: формы → CRUD в UI → MongoDB → Auth.
-
-## Полезные команды
-
-```bash
-# Backend
-cd backend && npm run dev    # dev-сервер с hot reload
-cd backend && npm run build  # компиляция TypeScript
-
-# Frontend
-cd frontend && npm start     # ng serve
-cd frontend && npm run build # production build
+cd backend && npm run build
+cd frontend && npm run build
 ```
