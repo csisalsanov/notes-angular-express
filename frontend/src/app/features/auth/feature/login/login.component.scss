@@ -143,28 +143,13 @@
 
 ::ng-deep {
   .login-wrapper {
-    .p-input-icon-left {
-      position: relative;
-      display: block;
-      width: 100%;
-
-      i {
-        position: absolute;
-        top: 50%;
-        left: 14px;
-        transform: translateY(-50%);
-        color: #94a3b8;
-        z-index: 1;
-      }
-
-      .p-inputtext {
-        padding-left: 40px;
-      }
-    }
-
-    .p-inputtext, .p-password, .p-password-input {
+    .p-iconfield, .p-password, .p-password-input {
       width: 100% !important;
       box-sizing: border-box;
+    }
+
+    .p-inputtext {
+      width: 100%;
     }
 
     .login-btn {

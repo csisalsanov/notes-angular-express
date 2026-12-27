@@ -2,8 +2,10 @@ import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { Password } from 'primeng/password';
-import { Button } from 'primeng/button';
+import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
+import { IconFieldModule } from 'primeng/iconfield';
+import { InputIconModule } from 'primeng/inputicon';
 import { provideTranslocoScope, TranslocoPipe } from '@jsverse/transloco';
 import { LanguageSwitcher } from '../../../../shared/language-switcher/language-switcher.component';
 import { AuthService } from '../../data-access/auth.service';
@@ -11,7 +13,16 @@ import { AuthService } from '../../data-access/auth.service';
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [ReactiveFormsModule, Password, Button, InputTextModule, TranslocoPipe, LanguageSwitcher],
+  imports: [
+    ReactiveFormsModule,
+    Password,
+    ButtonModule,
+    InputTextModule,
+    IconFieldModule,
+    InputIconModule,
+    TranslocoPipe,
+    LanguageSwitcher,
+  ],
   providers: [provideTranslocoScope('AUTH')],
   templateUrl: './login.template.html',
   styleUrl: './login.component.scss',

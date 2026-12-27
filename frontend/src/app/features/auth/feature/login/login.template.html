@@ -11,17 +11,17 @@
     <form class="login-form" [formGroup]="form" (ngSubmit)="isRegisterPageVisible() ? register() : login()">
       <div class="form-group">
         <label for="username">{{ 'AUTH.LOGIN.USERNAME' | transloco }}</label>
-        <span class="p-input-icon-left">
-          <i class="pi pi-user"></i>
+        <p-iconField>
+          <p-inputIcon class="pi pi-user" />
           <input
             formControlName="username"
             pInputText
             id="username"
             type="text"
             [placeholder]="'AUTH.LOGIN.USERNAME_PLACEHOLDER' | transloco"
-            class="p-inputtext-lg"
+            size="large"
           />
-        </span>
+        </p-iconField>
       </div>
 
       <div class="form-group">
@@ -34,7 +34,7 @@
           [placeholder]="'AUTH.LOGIN.PASSWORD_PLACEHOLDER' | transloco"
           [toggleMask]="true"
           [feedback]="false"
-          inputStyleClass="p-inputtext-lg"
+          size="large"
         ></p-password>
       </div>
 
@@ -49,24 +49,28 @@
       }
 
       @if (!isRegisterPageVisible()) {
-        <p-button
+        <button
+          pButton
           type="submit"
-          [label]="'AUTH.LOGIN.SUBMIT' | transloco"
-          icon="pi pi-sign-in"
-          iconPos="right"
-          styleClass="p-button-lg login-btn"
+          size="large"
+          class="login-btn"
           [disabled]="form.invalid"
-        ></p-button>
+        >
+          {{ 'AUTH.LOGIN.SUBMIT' | transloco }}
+          <i class="pi pi-sign-in"></i>
+        </button>
       }
       @if (isRegisterPageVisible()) {
-        <p-button
+        <button
+          pButton
           type="submit"
-          [label]="'AUTH.LOGIN.REGISTER_SUBMIT' | transloco"
-          icon="pi pi-sign-in"
-          iconPos="right"
-          styleClass="p-button-lg login-btn"
+          size="large"
+          class="login-btn"
           [disabled]="form.invalid"
-        ></p-button>
+        >
+          {{ 'AUTH.LOGIN.REGISTER_SUBMIT' | transloco }}
+          <i class="pi pi-sign-in"></i>
+        </button>
       }
     </form>
 

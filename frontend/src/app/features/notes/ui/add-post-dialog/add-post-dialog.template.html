@@ -41,17 +41,17 @@
       <button
         pButton
         type="button"
-        icon="pi pi-times"
         severity="secondary"
         [text]="true"
         (click)="close()">
+        <i class="pi pi-times"></i>
         {{ 'NOTES.MODAL.CANCEL' | transloco }}
       </button>
       <button
         pButton
         type="submit"
-        icon="pi pi-check"
         [disabled]="form.invalid">
+        <i class="pi pi-check"></i>
         {{ 'NOTES.MODAL.SAVE' | transloco }}
       </button>
     </div>
