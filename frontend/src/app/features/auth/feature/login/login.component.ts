@@ -4,12 +4,15 @@ import { Router } from '@angular/router';
 import { Password } from 'primeng/password';
 import { Button } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
+import { provideTranslocoScope, TranslocoPipe } from '@jsverse/transloco';
+import { LanguageSwitcher } from '../../../../shared/language-switcher/language-switcher.component';
 import { AuthService } from '../../data-access/auth.service';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [ReactiveFormsModule, Password, Button, InputTextModule],
+  imports: [ReactiveFormsModule, Password, Button, InputTextModule, TranslocoPipe, LanguageSwitcher],
+  providers: [provideTranslocoScope('AUTH')],
   templateUrl: './login.template.html',
   styleUrl: './login.component.scss',
 })
@@ -39,7 +42,7 @@ export class Login {
           this.router.navigate(['/main']);
         }
       },
-      error: () => this.errorMessage.set('Sign in failed. Check your credentials.'),
+      error: () => this.errorMessage.set('AUTH.LOGIN.ERRORS.SIGN_IN_FAILED'),
     });
   }
 
@@ -53,14 +56,14 @@ export class Login {
     this.authService.register(this.form.getRawValue()).subscribe({
       next: (isSuccess) => {
         if (!isSuccess) {
-          this.errorMessage.set('Registration failed.');
+          this.errorMessage.set('AUTH.LOGIN.ERRORS.REGISTRATION_FAILED');
           return;
         }
 
         this.isRegisterPageVisible.set(false);
         this.form.controls.password.reset('');
       },
-      error: () => this.errorMessage.set('Registration failed. Try another username.'),
+      error: () => this.errorMessage.set('AUTH.LOGIN.ERRORS.REGISTRATION_FAILED_DUPLICATE'),
     });
   }
 

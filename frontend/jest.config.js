@@ -4,7 +4,7 @@ module.exports = {
   setupFilesAfterEnv: ['<rootDir>/setup-jest.ts'],
   testEnvironment: 'jsdom',
   testMatch: ['**/*.spec.ts'],
-  transformIgnorePatterns: ['node_modules/(?!.*\\.mjs$)'],
+  transformIgnorePatterns: ['node_modules/(?!@jsverse/|.*\\.mjs$)'],
   moduleNameMapper: {
     '^src/(.*)$': '<rootDir>/src/$1',
   },

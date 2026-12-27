@@ -1,8 +1,10 @@
 import { Component, inject } from '@angular/core';
 import { DynamicDialogRef } from 'primeng/dynamicdialog';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-confirmation-modal',
+  imports: [TranslocoPipe],
   templateUrl: './confirmation-modal.template.html',
   styleUrl: './confirmation-modal.component.scss',
 })

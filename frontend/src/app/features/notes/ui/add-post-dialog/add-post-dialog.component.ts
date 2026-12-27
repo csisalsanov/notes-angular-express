@@ -3,12 +3,14 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { DialogModule } from 'primeng/dialog';
 import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
+import { provideTranslocoScope, TranslocoPipe } from '@jsverse/transloco';
 import { PostsStore } from '../../data-access/posts.store';
 
 @Component({
   selector: 'app-add-post-dialog',
   standalone: true,
-  imports: [ReactiveFormsModule, DialogModule, ButtonModule, InputTextModule],
+  imports: [ReactiveFormsModule, DialogModule, ButtonModule, InputTextModule, TranslocoPipe],
+  providers: [provideTranslocoScope('NOTES')],
   templateUrl: './add-post-dialog.template.html',
   styleUrls: ['./add-post-dialog.component.scss'],
 })

@@ -1,0 +1,26 @@
+{
+  "LAYOUT": {
+    "SIDEBAR": {
+      "ADD_NOTE": "Добавить заметку",
+      "LOGOUT": "Выйти",
+      "LANGUAGE": "Язык",
+      "LANG_EN": "EN",
+      "LANG_RU": "RU"
+    }
+  },
+  "SHARED": {
+    "HEALTH": {
+      "LABEL": "Бэкенд:",
+      "ONLINE": "ок",
+      "CHECKING": "проверка...",
+      "OFFLINE": "недоступен"
+    },
+    "COMMON": {
+      "CANCEL": "Отмена",
+      "DELETE": "Удалить"
+    },
+    "CONFIRMATION": {
+      "DELETE_MESSAGE": "Удалить эту заметку? Это действие нельзя отменить."
+    }
+  }
+}

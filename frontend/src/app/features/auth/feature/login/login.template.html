@@ -4,13 +4,13 @@
       <div class="logo-icon">
         <i class="pi pi-lock"></i>
       </div>
-      <h2>Welcome</h2>
-      <p>{{ isRegisterPageVisible() ? 'Create an account' : 'Sign in to your account' }}</p>
+      <h2>{{ 'AUTH.LOGIN.TITLE' | transloco }}</h2>
+      <p>{{ (isRegisterPageVisible() ? 'AUTH.LOGIN.SUBTITLE_REGISTER' : 'AUTH.LOGIN.SUBTITLE_SIGN_IN') | transloco }}</p>
     </div>
 
     <form class="login-form" [formGroup]="form" (ngSubmit)="isRegisterPageVisible() ? register() : login()">
       <div class="form-group">
-        <label for="username">Username</label>
+        <label for="username">{{ 'AUTH.LOGIN.USERNAME' | transloco }}</label>
         <span class="p-input-icon-left">
           <i class="pi pi-user"></i>
           <input
@@ -18,7 +18,7 @@
             pInputText
             id="username"
             type="text"
-            placeholder="Your username"
+            [placeholder]="'AUTH.LOGIN.USERNAME_PLACEHOLDER' | transloco"
             class="p-inputtext-lg"
           />
         </span>
@@ -26,12 +26,12 @@
 
       <div class="form-group">
         <div class="form-label-row">
-          <label for="password">Password</label>
+          <label for="password">{{ 'AUTH.LOGIN.PASSWORD' | transloco }}</label>
         </div>
         <p-password
           formControlName="password"
           id="password"
-          placeholder="••••••••"
+          [placeholder]="'AUTH.LOGIN.PASSWORD_PLACEHOLDER' | transloco"
           [toggleMask]="true"
           [feedback]="false"
           inputStyleClass="p-inputtext-lg"
@@ -39,19 +39,19 @@
       </div>
 
       @if (errorMessage()) {
-        <p class="login-error">{{ errorMessage() }}</p>
+        <p class="login-error">{{ errorMessage() | transloco }}</p>
       }
 
       @if (isRegisterPageVisible()) {
         <div class="form-options">
-          <a (click)="returnToLogin()" class="register-link">Back to sign in</a>
+          <a (click)="returnToLogin()" class="register-link">{{ 'AUTH.LOGIN.BACK_TO_SIGN_IN' | transloco }}</a>
         </div>
       }
 
       @if (!isRegisterPageVisible()) {
         <p-button
           type="submit"
-          label="Sign in"
+          [label]="'AUTH.LOGIN.SUBMIT' | transloco"
           icon="pi pi-sign-in"
           iconPos="right"
           styleClass="p-button-lg login-btn"
@@ -61,7 +61,7 @@
       @if (isRegisterPageVisible()) {
         <p-button
           type="submit"
-          label="Register"
+          [label]="'AUTH.LOGIN.REGISTER_SUBMIT' | transloco"
           icon="pi pi-sign-in"
           iconPos="right"
           styleClass="p-button-lg login-btn"
@@ -72,9 +72,11 @@
 
     @if (!isRegisterPageVisible()) {
       <div class="login-footer">
-        <span>Don't have an account? </span>
-        <a (click)="selectRegister()" class="register-link">Create one</a>
+        <span>{{ 'AUTH.LOGIN.NO_ACCOUNT' | transloco }}</span>
+        <a (click)="selectRegister()" class="register-link">{{ 'AUTH.LOGIN.CREATE_ONE' | transloco }}</a>
       </div>
     }
+
+    <app-language-switcher orientation="row" theme="light" />
   </div>
 </div>

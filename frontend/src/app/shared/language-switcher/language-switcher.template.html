@@ -1,0 +1,16 @@
+<div
+  class="lang-switch"
+  [class.row]="orientation() === 'row'"
+  [class.light]="theme() === 'light'"
+  [attr.aria-label]="'LAYOUT.SIDEBAR.LANGUAGE' | transloco">
+  @for (lang of langs; track lang) {
+    <button
+      type="button"
+      class="lang-btn"
+      [class.active]="transloco.activeLang() === lang"
+      [attr.aria-pressed]="transloco.activeLang() === lang"
+      (click)="setLang(lang)">
+      {{ ('LAYOUT.SIDEBAR.LANG_' + lang.toUpperCase()) | transloco }}
+    </button>
+  }
+</div>

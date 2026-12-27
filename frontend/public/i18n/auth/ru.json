@@ -1,0 +1,21 @@
+{
+  "LOGIN": {
+    "TITLE": "Добро пожаловать",
+    "SUBTITLE_SIGN_IN": "Войдите в свой аккаунт",
+    "SUBTITLE_REGISTER": "Создайте аккаунт",
+    "USERNAME": "Имя пользователя",
+    "USERNAME_PLACEHOLDER": "Ваше имя пользователя",
+    "PASSWORD": "Пароль",
+    "PASSWORD_PLACEHOLDER": "••••••••",
+    "SUBMIT": "Войти",
+    "REGISTER_SUBMIT": "Зарегистрироваться",
+    "BACK_TO_SIGN_IN": "Назад ко входу",
+    "NO_ACCOUNT": "Нет аккаунта?",
+    "CREATE_ONE": "Создать",
+    "ERRORS": {
+      "SIGN_IN_FAILED": "Не удалось войти. Проверьте логин и пароль.",
+      "REGISTRATION_FAILED": "Не удалось зарегистрироваться.",
+      "REGISTRATION_FAILED_DUPLICATE": "Не удалось зарегистрироваться. Попробуйте другое имя пользователя."
+    }
+  }
+}

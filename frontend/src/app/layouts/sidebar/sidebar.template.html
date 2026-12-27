@@ -1,15 +1,17 @@
 <nav class="sidebar">
-  <button (click)="addPost()" class="nav-item btn-add-post" title="Add note">
+  <button (click)="addPost()" class="nav-item btn-add-post" [title]="'LAYOUT.SIDEBAR.ADD_NOTE' | transloco">
     <span class="material-icons">add</span>
   </button>
 
   <div class="nav-links">
     <section>
-      <a (click)="logout()" class="nav-item" title="Logout">
-        <span>Logout</span>
+      <a (click)="logout()" class="nav-item" [title]="'LAYOUT.SIDEBAR.LOGOUT' | transloco">
+        <span>{{ 'LAYOUT.SIDEBAR.LOGOUT' | transloco }}</span>
       </a>
     </section>
   </div>
+
+  <app-language-switcher />
 </nav>
 
 <app-add-post-dialog [(visible)]="isModalVisible"></app-add-post-dialog>

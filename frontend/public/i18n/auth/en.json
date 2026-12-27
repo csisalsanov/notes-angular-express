@@ -1,0 +1,21 @@
+{
+  "LOGIN": {
+    "TITLE": "Welcome",
+    "SUBTITLE_SIGN_IN": "Sign in to your account",
+    "SUBTITLE_REGISTER": "Create an account",
+    "USERNAME": "Username",
+    "USERNAME_PLACEHOLDER": "Your username",
+    "PASSWORD": "Password",
+    "PASSWORD_PLACEHOLDER": "••••••••",
+    "SUBMIT": "Sign in",
+    "REGISTER_SUBMIT": "Register",
+    "BACK_TO_SIGN_IN": "Back to sign in",
+    "NO_ACCOUNT": "Don't have an account?",
+    "CREATE_ONE": "Create one",
+    "ERRORS": {
+      "SIGN_IN_FAILED": "Sign in failed. Check your credentials.",
+      "REGISTRATION_FAILED": "Registration failed.",
+      "REGISTRATION_FAILED_DUPLICATE": "Registration failed. Try another username."
+    }
+  }
+}

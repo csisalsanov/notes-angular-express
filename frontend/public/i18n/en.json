@@ -1,0 +1,26 @@
+{
+  "LAYOUT": {
+    "SIDEBAR": {
+      "ADD_NOTE": "Add note",
+      "LOGOUT": "Logout",
+      "LANGUAGE": "Language",
+      "LANG_EN": "EN",
+      "LANG_RU": "RU"
+    }
+  },
+  "SHARED": {
+    "HEALTH": {
+      "LABEL": "Backend:",
+      "ONLINE": "ok",
+      "CHECKING": "checking...",
+      "OFFLINE": "offline"
+    },
+    "COMMON": {
+      "CANCEL": "Cancel",
+      "DELETE": "Delete"
+    },
+    "CONFIRMATION": {
+      "DELETE_MESSAGE": "Are you sure you want to delete this post? This action cannot be undone."
+    }
+  }
+}

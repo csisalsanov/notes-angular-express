@@ -1,14 +1,14 @@
 <div class="notes-page">
   <header class="notes-header">
     <div>
-      <h1>Notes</h1>
-      <p class="subtitle">Angular + Node.js sample app</p>
+      <h1>{{ 'NOTES.PAGE.TITLE' | transloco }}</h1>
+      <p class="subtitle">{{ 'NOTES.PAGE.SUBTITLE' | transloco }}</p>
     </div>
     <app-health-badge />
   </header>
 
   @if (loading()) {
-    <p class="status">Loading notes...</p>
+    <p class="status">{{ 'NOTES.PAGE.LOADING' | transloco }}</p>
   }
 
   @if (!loading()) {
@@ -24,19 +24,19 @@
               [ngClass]="{ active: note.favourite }"
               [attr.aria-pressed]="note.favourite"
             >
-              {{ note.favourite ? 'In favourites' : 'Add to favourites' }}
+              {{ (note.favourite ? 'NOTES.CARD.FAVOURITE_ACTIVE' : 'NOTES.CARD.FAVOURITE_ADD') | transloco }}
             </button>
           </div>
           <p>{{ note.content }}</p>
           <time>{{ note.createdAt | date: 'medium' }}</time>
           <div class="note-card-actions">
             <button type="button" class="delete-button" (click)="deletePost(note.id)">
-              Delete
+              {{ 'NOTES.CARD.DELETE' | transloco }}
             </button>
           </div>
         </li>
       } @empty {
-        <li class="empty">No notes yet.</li>
+        <li class="empty">{{ 'NOTES.PAGE.EMPTY' | transloco }}</li>
       }
     </ul>
   }

@@ -1,0 +1,25 @@
+{
+  "PAGE": {
+    "TITLE": "Заметки",
+    "SUBTITLE": "Приложение на Angular + Node.js",
+    "LOADING": "Загрузка заметок...",
+    "EMPTY": "Заметок пока нет."
+  },
+  "CARD": {
+    "FAVOURITE_ADD": "В избранное",
+    "FAVOURITE_ACTIVE": "В избранном",
+    "DELETE": "Удалить"
+  },
+  "MODAL": {
+    "CREATE_TITLE": "Новая заметка",
+    "DELETE_TITLE": "Удалить заметку",
+    "TITLE": "Заголовок",
+    "TITLE_PLACEHOLDER": "Заголовок заметки",
+    "TITLE_ERROR": "Заголовок должен содержать не менее 3 символов.",
+    "CONTENT": "Текст",
+    "CONTENT_PLACEHOLDER": "Текст заметки",
+    "CONTENT_ERROR": "Укажите текст заметки.",
+    "CANCEL": "Отмена",
+    "SAVE": "Сохранить"
+  }
+}

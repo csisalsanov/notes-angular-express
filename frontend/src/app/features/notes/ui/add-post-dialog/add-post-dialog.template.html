@@ -1,5 +1,5 @@
 <p-dialog
-  header="Create a note"
+  [header]="'NOTES.MODAL.CREATE_TITLE' | transloco"
   [visible]="visible()"
   (visibleChange)="visible.set($event)"
   [modal]="true"
@@ -10,30 +10,30 @@
 
   <form class="post-form" [formGroup]="form" (ngSubmit)="submit()">
     <div class="field">
-      <label for="title" class="block-label">Title</label>
+      <label for="title" class="block-label">{{ 'NOTES.MODAL.TITLE' | transloco }}</label>
       <input
         id="title"
         type="text"
         pInputText
         formControlName="title"
-        placeholder="Note title"
+        [placeholder]="'NOTES.MODAL.TITLE_PLACEHOLDER' | transloco"
       />
       @if (form.controls.title.touched && form.controls.title.invalid) {
-        <small class="field-error">Title must be at least 3 characters.</small>
+        <small class="field-error">{{ 'NOTES.MODAL.TITLE_ERROR' | transloco }}</small>
       }
     </div>
 
     <div class="field">
-      <label for="content" class="block-label">Content</label>
+      <label for="content" class="block-label">{{ 'NOTES.MODAL.CONTENT' | transloco }}</label>
       <input
         id="content"
         type="text"
         pInputText
         formControlName="content"
-        placeholder="Note content"
+        [placeholder]="'NOTES.MODAL.CONTENT_PLACEHOLDER' | transloco"
       />
       @if (form.controls.content.touched && form.controls.content.invalid) {
-        <small class="field-error">Content is required.</small>
+        <small class="field-error">{{ 'NOTES.MODAL.CONTENT_ERROR' | transloco }}</small>
       }
     </div>
 
@@ -45,14 +45,14 @@
         severity="secondary"
         [text]="true"
         (click)="close()">
-        Cancel
+        {{ 'NOTES.MODAL.CANCEL' | transloco }}
       </button>
       <button
         pButton
         type="submit"
         icon="pi pi-check"
         [disabled]="form.invalid">
-        Save
+        {{ 'NOTES.MODAL.SAVE' | transloco }}
       </button>
     </div>
   </form>

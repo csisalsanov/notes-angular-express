@@ -1,20 +1,22 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { DatePipe, NgClass } from '@angular/common';
 import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
+import { provideTranslocoScope, TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { ConfirmationModal } from '../../../../shared/confirmation-modal/confirmation-modal.component';
 import { HealthBadge } from '../../../../shared/health-badge/health-badge.component';
 import { PostsStore } from '../../data-access/posts.store';
 
 @Component({
   selector: 'app-notes-list',
-  imports: [DatePipe, NgClass, HealthBadge],
+  imports: [DatePipe, NgClass, HealthBadge, TranslocoPipe],
   templateUrl: './notes-list.template.html',
   styleUrl: './notes-list.component.scss',
-  providers: [DialogService],
+  providers: [DialogService, provideTranslocoScope('NOTES')],
 })
 export class NotesList implements OnInit {
   private readonly store = inject(PostsStore);
   private readonly dialogService = inject(DialogService);
+  private readonly transloco = inject(TranslocoService);
 
   readonly notes = this.store.items;
   readonly loading = this.store.isLoading;
@@ -30,7 +32,7 @@ export class NotesList implements OnInit {
 
   deletePost(id: string): void {
     this.dialogRef = this.dialogService.open(ConfirmationModal, {
-      header: 'Delete note',
+      header: this.transloco.translate('NOTES.MODAL.DELETE_TITLE'),
       width: '24rem',
       modal: true,
       closable: true,

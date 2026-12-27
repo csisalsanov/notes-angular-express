@@ -1,0 +1,25 @@
+{
+  "PAGE": {
+    "TITLE": "Notes",
+    "SUBTITLE": "Angular + Node.js sample app",
+    "LOADING": "Loading notes...",
+    "EMPTY": "No notes yet."
+  },
+  "CARD": {
+    "FAVOURITE_ADD": "Add to favourites",
+    "FAVOURITE_ACTIVE": "In favourites",
+    "DELETE": "Delete"
+  },
+  "MODAL": {
+    "CREATE_TITLE": "Create a note",
+    "DELETE_TITLE": "Delete note",
+    "TITLE": "Title",
+    "TITLE_PLACEHOLDER": "Note title",
+    "TITLE_ERROR": "Title must be at least 3 characters.",
+    "CONTENT": "Content",
+    "CONTENT_PLACEHOLDER": "Note content",
+    "CONTENT_ERROR": "Content is required.",
+    "CANCEL": "Cancel",
+    "SAVE": "Save"
+  }
+}

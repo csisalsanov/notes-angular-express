@@ -1,1 +1,3 @@
-<span class="health-badge" [class.offline]="isOffline()">Backend: {{ status() }}</span>
+<span class="health-badge" [class.offline]="isOffline()">
+  {{ 'SHARED.HEALTH.LABEL' | transloco }} {{ statusKey() | transloco }}
+</span>
