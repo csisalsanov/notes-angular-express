@@ -5,7 +5,6 @@ import { PostsStore } from '../../store/posts/posts.store';
 
 describe('AddPostDialogComponent', () => {
   const store = {
-    setIsModalVisible: jest.fn(),
     createPost: jest.fn(),
   };
 
@@ -43,7 +42,6 @@ describe('AddPostDialogComponent', () => {
       title: 'Valid title',
       content: 'Valid content',
     });
-    expect(store.setIsModalVisible).toHaveBeenCalledWith(false);
     expect(component.visible()).toBe(false);
   });
 

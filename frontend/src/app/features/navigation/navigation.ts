@@ -1,6 +1,5 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { AddPostDialogComponent } from '../add-post-dialog/add-post-dialog';
-import { PostsStore } from '../../store/posts/posts.store';
 import { AuthService } from '../../core/auth/auth.service';
 
 @Component({
@@ -10,11 +9,11 @@ import { AuthService } from '../../core/auth/auth.service';
   imports: [AddPostDialogComponent],
 })
 export class Navigation {
-  readonly store = inject(PostsStore);
   readonly auth = inject(AuthService);
+  readonly isModalVisible = signal(false);
 
   addPost(): void {
-    this.store.setIsModalVisible(true);
+    this.isModalVisible.set(true);
   }
 
   logout(): void {

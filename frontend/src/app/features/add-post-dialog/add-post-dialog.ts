@@ -25,12 +25,10 @@ export class AddPostDialogComponent {
 
   close(): void {
     this.visible.set(false);
-    this.store.setIsModalVisible(false);
   }
 
   resetForm(): void {
     this.form.reset();
-    this.store.setIsModalVisible(false);
   }
 
   submit(): void {

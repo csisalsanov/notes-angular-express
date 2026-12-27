@@ -24,7 +24,6 @@ describe('NotesList', () => {
     loadPosts: jest.fn(),
     toggleFavourite: jest.fn(),
     deletePost: jest.fn(),
-    setIsModalVisible: jest.fn(),
     setLoading: jest.fn(),
     createPost: jest.fn(),
     notesCount: signal(1),

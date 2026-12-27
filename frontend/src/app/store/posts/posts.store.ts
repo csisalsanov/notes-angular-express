@@ -11,13 +11,11 @@ export interface Post {
 export interface PostsState {
   items: Note[];
   isLoading: boolean;
-  isModalVisible: boolean;
 }
 
 const initialState: PostsState = {
   items: [],
   isLoading: false,
-  isModalVisible: false,
 };
 
 export const PostsStore = signalStore(
@@ -35,10 +33,6 @@ export const PostsStore = signalStore(
         notesService.getAll().subscribe((posts) => {
           patchState(store, { items: posts, isLoading: false });
         });
-      },
-
-      setIsModalVisible(isModalVisible: boolean): void {
-        patchState(store, { isModalVisible });
       },
 
       setLoading(isLoading: boolean): void {
