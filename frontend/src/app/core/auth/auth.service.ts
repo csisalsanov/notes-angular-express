@@ -1,9 +1,10 @@
 import { Injectable, inject, signal } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpContext, HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { EMPTY, catchError, finalize, map, Observable, shareReplay, Subject, takeUntil, tap } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { ApiResponse, CredentialsDto } from '../models/note.model';
+import { SKIP_AUTH_INTERCEPTOR } from './auth-context';
 
 export interface AuthResponse {
   token: string;
@@ -27,39 +28,39 @@ export class AuthService {
   readonly currentUser = this.currentUserSignal.asReadonly();
 
   login(dto: CredentialsDto): Observable<AuthResponse | null> {
-    return this.http
-      .post<ApiResponse<AuthResponse>>(`${this.baseUrl}/login`, dto, { withCredentials: true })
-      .pipe(
-        map((res) => res.data ?? null),
-        tap((data) => {
-          if (data?.token) {
-            this.applySession(data.token, data.username);
-          }
-        })
-      );
+    return this.authPost<ApiResponse<AuthResponse>>('login', dto, true).pipe(
+      map((res) => res.data ?? null),
+      tap((data) => {
+        if (data?.token) {
+          this.applySession(data.token, data.username);
+        }
+      })
+    );
   }
 
   register(dto: CredentialsDto): Observable<boolean> {
-    return this.http
-      .post<ApiResponse<unknown>>(`${this.baseUrl}/register`, dto)
-      .pipe(map((res) => res.success));
+    return this.authPost<ApiResponse<unknown>>('register', dto).pipe(
+      map((res) => res.success)
+    );
   }
 
   refreshToken(): Observable<ApiResponse<RefreshResponse>> {
-    this.refreshTokenRequest ??= this.http
-      .post<ApiResponse<RefreshResponse>>(`${this.baseUrl}/refresh`, {}, { withCredentials: true })
-      .pipe(
-        takeUntil(this.logout$),
-        tap((res) => {
-          if (res.success && res.data?.token) {
-            localStorage.setItem('token', res.data.token);
-          }
-        }),
-        finalize(() => {
-          this.refreshTokenRequest = null;
-        }),
-        shareReplay({ bufferSize: 1, refCount: true })
-      );
+    this.refreshTokenRequest ??= this.authPost<ApiResponse<RefreshResponse>>(
+      'refresh',
+      {},
+      true
+    ).pipe(
+      takeUntil(this.logout$),
+      tap((res) => {
+        if (res.success && res.data?.token) {
+          localStorage.setItem('token', res.data.token);
+        }
+      }),
+      finalize(() => {
+        this.refreshTokenRequest = null;
+      }),
+      shareReplay({ bufferSize: 1, refCount: true })
+    );
 
     return this.refreshTokenRequest;
   }
@@ -71,8 +72,7 @@ export class AuthService {
 
     this.clearSession();
 
-    this.http
-      .post(`${this.baseUrl}/logout`, {}, { withCredentials: true })
+    this.authPost('logout', {}, true)
       .pipe(catchError(() => EMPTY))
       .subscribe();
   }
@@ -94,5 +94,12 @@ export class AuthService {
     localStorage.setItem('token', token);
     localStorage.setItem('username', username);
     this.currentUserSignal.set(username);
+  }
+
+  private authPost<T>(path: string, body: unknown, withCredentials = false): Observable<T> {
+    return this.http.post<T>(`${this.baseUrl}/${path}`, body, {
+      withCredentials,
+      context: new HttpContext().set(SKIP_AUTH_INTERCEPTOR, true),
+    });
   }
 }
