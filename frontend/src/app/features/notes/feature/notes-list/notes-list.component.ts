@@ -1,32 +1,27 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { DatePipe, NgClass } from '@angular/common';
-import { HttpClient } from '@angular/common/http';
-import { ApiResponse } from '../../../core/models/note.model';
-import { environment } from '../../../../environments/environment';
-import { PostsStore } from '../../../store/posts/posts.store';
 import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
-import { ConfirmationModal } from '../../../shared/confirmation-modal/confirmation-modal';
+import { ConfirmationModal } from '../../../../shared/confirmation-modal/confirmation-modal.component';
+import { HealthBadge } from '../../../../shared/health-badge/health-badge.component';
+import { PostsStore } from '../../data-access/posts.store';
 
 @Component({
   selector: 'app-notes-list',
-  imports: [DatePipe, NgClass],
-  templateUrl: './notes-list.html',
-  styleUrl: './notes-list.scss',
+  imports: [DatePipe, NgClass, HealthBadge],
+  templateUrl: './notes-list.template.html',
+  styleUrl: './notes-list.component.scss',
   providers: [DialogService],
 })
 export class NotesList implements OnInit {
-  private readonly http = inject(HttpClient);
   private readonly store = inject(PostsStore);
   private readonly dialogService = inject(DialogService);
 
   readonly notes = this.store.items;
   readonly loading = this.store.isLoading;
-  readonly healthStatus = signal<string | null>(null);
   private dialogRef: DynamicDialogRef | null = null;
 
   ngOnInit(): void {
     this.store.loadPosts();
-    this.checkHealth();
   }
 
   addToFavourites(id: string): void {
@@ -46,14 +41,5 @@ export class NotesList implements OnInit {
         this.store.deletePost(id);
       }
     });
-  }
-
-  private checkHealth(): void {
-    this.http
-      .get<ApiResponse<{ status: string }>>(`${environment.apiUrl}/health`)
-      .subscribe({
-        next: (res) => this.healthStatus.set(res.data?.status ?? 'unknown'),
-        error: () => this.healthStatus.set('offline'),
-      });
   }
 }

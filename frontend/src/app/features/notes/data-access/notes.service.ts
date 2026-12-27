@@ -1,8 +1,9 @@
 import { Service, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, map } from 'rxjs';
-import { environment } from '../../../environments/environment';
-import { ApiResponse, CreateNoteDto, Note } from '../models/note.model';
+import { environment } from '../../../../environments/environment';
+import { ApiResponse } from '../../../core/http/api-response.model';
+import { CreateNoteDto, Note } from './note.model';
 
 @Service()
 export class NotesService {

@@ -1,7 +1,7 @@
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { MockBuilder, MockInstance, MockRender, ngMocks } from 'ng-mocks';
-import { AddPostDialogComponent } from './add-post-dialog';
-import { PostsStore } from '../../store/posts/posts.store';
+import { AddPostDialogComponent } from './add-post-dialog.component';
+import { PostsStore } from '../../data-access/posts.store';
 
 describe('AddPostDialogComponent', () => {
   const store = {

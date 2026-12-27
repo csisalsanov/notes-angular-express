@@ -2,18 +2,10 @@ import { Injectable, inject, signal } from '@angular/core';
 import { HttpContext, HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { EMPTY, catchError, finalize, map, Observable, shareReplay, Subject, takeUntil, tap } from 'rxjs';
-import { environment } from '../../../environments/environment';
-import { ApiResponse, CredentialsDto } from '../models/note.model';
-import { SKIP_AUTH_INTERCEPTOR } from './auth-context';
-
-export interface AuthResponse {
-  token: string;
-  username: string;
-}
-
-export interface RefreshResponse {
-  token: string;
-}
+import { environment } from '../../../../environments/environment';
+import { ApiResponse } from '../../../core/http/api-response.model';
+import { AuthResponse, CredentialsDto, RefreshResponse } from './auth.model';
+import { SKIP_AUTH_INTERCEPTOR } from './auth.context';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {

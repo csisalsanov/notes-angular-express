@@ -1,7 +1,7 @@
 import { computed, inject } from '@angular/core';
 import { patchState, signalStore, withComputed, withMethods, withState } from '@ngrx/signals';
-import { NotesService } from '../../core/services/notes.service';
-import { Note } from '../../core/models/note.model';
+import { NotesService } from './notes.service';
+import { Note } from './note.model';
 
 export interface Post {
   title: string;

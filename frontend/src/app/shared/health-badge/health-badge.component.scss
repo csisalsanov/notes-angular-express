@@ -1,0 +1,13 @@
+.health-badge {
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: #dcfce7;
+  color: #166534;
+  font-size: 0.85rem;
+  white-space: nowrap;
+
+  &.offline {
+    background: #fee2e2;
+    color: #991b1b;
+  }
+}

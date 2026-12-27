@@ -4,14 +4,14 @@ import { Router } from '@angular/router';
 import { Password } from 'primeng/password';
 import { Button } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
-import { AuthService } from '../../core/auth/auth.service';
+import { AuthService } from '../../data-access/auth.service';
 
 @Component({
   selector: 'app-login',
   standalone: true,
   imports: [ReactiveFormsModule, Password, Button, InputTextModule],
-  templateUrl: './login.html',
-  styleUrl: './login.scss',
+  templateUrl: './login.template.html',
+  styleUrl: './login.component.scss',
 })
 export class Login {
   private readonly fb = inject(FormBuilder);

@@ -9,7 +9,7 @@ import { providePrimeNG } from 'primeng/config';
 import Aura from '@primeng/themes/aura';
 import { provideAnimations } from '@angular/platform-browser/animations';
 import { routes } from './app.routes';
-import { authInterceptor } from './core/auth/interceptor';
+import { authInterceptor } from './features/auth/data-access/auth.interceptor';
 
 export const appConfig: ApplicationConfig = {
   providers: [

@@ -1,9 +1,9 @@
 import { Routes } from '@angular/router';
-import {Login} from './features/login/login';
-import {Main} from './features/main/main';
+import { Login } from './features/auth/feature/login/login.component';
+import { AppShell } from './layouts/app-shell/app-shell.component';
 
 export const routes: Routes = [
   { path: '', component: Login },
-  { path: 'main', component: Main },
+  { path: 'main', component: AppShell },
   { path: '**', redirectTo: '' },
 ];

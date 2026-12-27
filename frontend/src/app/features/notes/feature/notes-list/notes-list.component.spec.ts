@@ -1,13 +1,12 @@
 import { signal } from '@angular/core';
 import { DatePipe, NgClass } from '@angular/common';
-import { HttpClient } from '@angular/common/http';
-import { of } from 'rxjs';
 import { MockBuilder, MockInstance, MockRender, ngMocks } from 'ng-mocks';
-import { NotesList } from './notes-list';
-import { PostsStore } from '../../../store/posts/posts.store';
+import { NotesList } from './notes-list.component';
+import { PostsStore } from '../../data-access/posts.store';
 import { DialogService } from 'primeng/dynamicdialog';
-import { ConfirmationModal } from '../../../shared/confirmation-modal/confirmation-modal';
-import { Note } from '../../../core/models/note.model';
+import { ConfirmationModal } from '../../../../shared/confirmation-modal/confirmation-modal.component';
+import { HealthBadge } from '../../../../shared/health-badge/health-badge.component';
+import { Note } from '../../data-access/note.model';
 
 const note: Note = {
   id: 'note-1',
@@ -29,9 +28,6 @@ describe('NotesList', () => {
     notesCount: signal(1),
   };
   const dialogService = { open: jest.fn() };
-  const http = {
-    get: jest.fn(() => of({ success: true, data: { status: 'ok' } })),
-  };
 
   MockInstance.scope();
 
@@ -42,17 +38,14 @@ describe('NotesList', () => {
     await MockBuilder(NotesList)
       .keep(DatePipe, NgClass)
       .mock(ConfirmationModal)
-      .provide({ provide: HttpClient, useValue: http });
+      .mock(HealthBadge);
 
     MockRender(NotesList);
   });
 
-  it('renders notes and health status', () => {
-    const component = ngMocks.findInstance(NotesList);
-    expect(component.healthStatus()).toBe('ok');
+  it('renders notes and loads them on init', () => {
     expect(ngMocks.formatText(ngMocks.find('h2'))).toContain('First note');
     expect(store.loadPosts).toHaveBeenCalled();
-    expect(http.get).toHaveBeenCalledWith('http://localhost:3000/api/health');
   });
 
   it('toggles favourites using the note id', () => {

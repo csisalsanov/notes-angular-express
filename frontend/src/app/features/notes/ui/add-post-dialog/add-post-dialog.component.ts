@@ -3,13 +3,13 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { DialogModule } from 'primeng/dialog';
 import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
-import { PostsStore } from '../../store/posts/posts.store';
+import { PostsStore } from '../../data-access/posts.store';
 
 @Component({
   selector: 'app-add-post-dialog',
   standalone: true,
   imports: [ReactiveFormsModule, DialogModule, ButtonModule, InputTextModule],
-  templateUrl: './add-post-dialog.component.html',
+  templateUrl: './add-post-dialog.template.html',
   styleUrls: ['./add-post-dialog.component.scss'],
 })
 export class AddPostDialogComponent {

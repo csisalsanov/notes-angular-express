@@ -3,8 +3,8 @@ import { DynamicDialogRef } from 'primeng/dynamicdialog';
 
 @Component({
   selector: 'app-confirmation-modal',
-  templateUrl: './confirmation-modal.html',
-  styleUrl: './confirmation-modal.scss',
+  templateUrl: './confirmation-modal.template.html',
+  styleUrl: './confirmation-modal.component.scss',
 })
 export class ConfirmationModal {
   private readonly ref = inject(DynamicDialogRef);

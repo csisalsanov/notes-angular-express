@@ -4,9 +4,7 @@
       <h1>Notes</h1>
       <p class="subtitle">Angular + Node.js sample app</p>
     </div>
-    <span class="health-badge" [class.offline]="healthStatus() === 'offline'">
-      Backend: {{ healthStatus() ?? 'checking...' }}
-    </span>
+    <app-health-badge />
   </header>
 
   @if (loading()) {
