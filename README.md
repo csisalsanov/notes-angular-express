@@ -7,7 +7,7 @@ Most of my production Angular work is in private enterprise repos, so this proje
 
 ## Stack
 
-- **Frontend:** Angular 20, TypeScript, Reactive Forms, `@ngrx/signals`, PrimeNG, RxJS
+- **Frontend:** Angular 22.1.3, TypeScript, Reactive Forms, `@ngrx/signals`, Angular `@Service()`, PrimeNG, RxJS
 - **Backend:** Node.js, Express 4, TypeScript, `mysql2`, `bcryptjs`, `jsonwebtoken`
 - **Tests:** Jest, `ng-mocks` (`MockBuilder`, `MockInstance`), `HttpTestingController`, `supertest`
 

@@ -1,10 +1,10 @@
-import { Injectable, inject } from '@angular/core';
+import { Service, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, map } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { ApiResponse, CreateNoteDto, Note } from '../models/note.model';
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class NotesService {
   private readonly http = inject(HttpClient);
   private readonly baseUrl = `${environment.apiUrl}/notes`;
