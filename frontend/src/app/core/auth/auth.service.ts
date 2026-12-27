@@ -1,6 +1,7 @@
-import { inject, Injectable, signal } from '@angular/core';
+import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { map, Observable, tap, shareReplay } from 'rxjs';
+import { Router } from '@angular/router';
+import { EMPTY, catchError, finalize, map, Observable, shareReplay, Subject, takeUntil, tap } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { ApiResponse, CredentialsDto } from '../models/note.model';
 
@@ -16,7 +17,9 @@ export interface RefreshResponse {
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private readonly http = inject(HttpClient);
+  private readonly router = inject(Router);
   private readonly baseUrl = `${environment.apiUrl}/auth`;
+  private readonly logout$ = new Subject<void>();
 
   private readonly currentUserSignal = signal<string | null>(localStorage.getItem('username'));
   private refreshTokenRequest: Observable<ApiResponse<RefreshResponse>> | null = null;
@@ -30,9 +33,7 @@ export class AuthService {
         map((res) => res.data ?? null),
         tap((data) => {
           if (data?.token) {
-            localStorage.setItem('token', data.token);
-            localStorage.setItem('username', data.username);
-            this.currentUserSignal.set(data.username);
+            this.applySession(data.token, data.username);
           }
         })
       );
@@ -45,34 +46,53 @@ export class AuthService {
   }
 
   refreshToken(): Observable<ApiResponse<RefreshResponse>> {
-    if (this.refreshTokenRequest) {
-      return this.refreshTokenRequest;
-    }
-
-    this.refreshTokenRequest = this.http
+    this.refreshTokenRequest ??= this.http
       .post<ApiResponse<RefreshResponse>>(`${this.baseUrl}/refresh`, {}, { withCredentials: true })
       .pipe(
+        takeUntil(this.logout$),
         tap((res) => {
-          this.refreshTokenRequest = null;
           if (res.success && res.data?.token) {
             localStorage.setItem('token', res.data.token);
           }
         }),
-        shareReplay(1)
+        finalize(() => {
+          this.refreshTokenRequest = null;
+        }),
+        shareReplay({ bufferSize: 1, refCount: true })
       );
 
     return this.refreshTokenRequest;
   }
 
   logout(): void {
-    this.http.post(`${this.baseUrl}/logout`, {}, { withCredentials: true }).subscribe();
+    if (this.currentUserSignal() === null && this.getToken() === null) {
+      return;
+    }
 
-    localStorage.removeItem('token');
-    localStorage.removeItem('username');
-    this.currentUserSignal.set(null);
+    this.clearSession();
+
+    this.http
+      .post(`${this.baseUrl}/logout`, {}, { withCredentials: true })
+      .pipe(catchError(() => EMPTY))
+      .subscribe();
   }
 
   getToken(): string | null {
     return localStorage.getItem('token');
+  }
+
+  clearSession(): void {
+    this.logout$.next();
+    localStorage.removeItem('token');
+    localStorage.removeItem('username');
+    this.currentUserSignal.set(null);
+    this.refreshTokenRequest = null;
+    void this.router.navigate(['/'], { replaceUrl: true });
+  }
+
+  private applySession(token: string, username: string): void {
+    localStorage.setItem('token', token);
+    localStorage.setItem('username', username);
+    this.currentUserSignal.set(username);
   }
 }

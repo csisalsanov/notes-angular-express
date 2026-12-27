@@ -5,42 +5,34 @@ import { AuthService } from './auth.service';
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const authService = inject(AuthService);
-  const token = authService.getToken();
-  const isAuthRequest = req.url.includes('/api/auth/');
 
-  let clonedReq = req;
-  if (token && !isAuthRequest) {
-    clonedReq = req.clone({ setHeaders: { Authorization: `Bearer ${token}` } });
+  if (req.url.includes('/api/auth/')) {
+    return next(req);
   }
 
-  return next(clonedReq).pipe(
+  const withAuth = (token: string) =>
+    req.clone({ setHeaders: { Authorization: `Bearer ${token}` } });
+
+  const token = authService.getToken();
+
+  return next(token ? withAuth(token) : req).pipe(
     catchError((error: HttpErrorResponse) => {
-      // When the refresh call itself fails, log out instead of retrying it.
-      if (isAuthRequest && req.url.includes('/refresh')) {
-        authService.logout();
+      if (error.status !== 401) {
         return throwError(() => error);
       }
 
-      if (error.status === 401 && !isAuthRequest) {
-        return authService.refreshToken().pipe(
-          switchMap((res) => {
-            if (res.success && res.data?.token) {
-              return next(
-                req.clone({ setHeaders: { Authorization: `Bearer ${res.data.token}` } })
-              );
-            }
-
-            authService.logout();
+      return authService.refreshToken().pipe(
+        switchMap((res) => {
+          if (!res.success || !res.data?.token) {
             return throwError(() => error);
-          }),
-          catchError((refreshErr) => {
-            authService.logout();
-            return throwError(() => refreshErr);
-          })
-        );
-      }
-
-      return throwError(() => error);
+          }
+          return next(withAuth(res.data.token));
+        }),
+        catchError((refreshErr) => {
+          authService.clearSession();
+          return throwError(() => refreshErr);
+        })
+      );
     })
   );
 };

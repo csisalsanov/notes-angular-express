@@ -17,11 +17,16 @@ interface CredentialsDto {
   password?: string;
 }
 
+const refreshTokenCookieOptions = {
+  httpOnly: true,
+  secure: process.env.NODE_ENV === 'production',
+  sameSite: 'strict' as const,
+  path: '/',
+};
+
 const sendRefreshTokenCookie = (res: Response, token: string): void => {
   res.cookie('refreshToken', token, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
-    sameSite: 'strict',
+    ...refreshTokenCookieOptions,
     maxAge: 7 * 24 * 60 * 60 * 1000,
   });
 };
@@ -132,7 +137,7 @@ router.post(
       }
     }
 
-    res.clearCookie('refreshToken');
+    res.clearCookie('refreshToken', refreshTokenCookieOptions);
     res.json({ success: true, message: 'Logged out' });
   })
 );
