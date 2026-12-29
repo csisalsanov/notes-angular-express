@@ -1,0 +1,23 @@
+.post-search {
+  width: 100%;
+}
+
+.post-search-input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.clear-search-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+
+  &:hover {
+    color: #334155;
+  }
+}

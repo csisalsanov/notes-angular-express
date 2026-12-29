@@ -11,11 +11,13 @@ export interface Post {
 export interface PostsState {
   items: Note[];
   isLoading: boolean;
+  searchQuery: string;
 }
 
 const initialState: PostsState = {
   items: [],
   isLoading: false,
+  searchQuery: '',
 };
 
 export const PostsStore = signalStore(
@@ -23,6 +25,14 @@ export const PostsStore = signalStore(
   withState(initialState),
   withComputed((store) => ({
     notesCount: computed(() => store.items().length),
+    filteredItems: computed(() => {
+      const query = store.searchQuery().trim().toLowerCase();
+      if (!query) {
+        return store.items();
+      }
+
+      return store.items().filter((note) => note.title.toLowerCase().includes(query));
+    }),
   })),
   withMethods((store) => {
     const notesService = inject(NotesService);
@@ -37,6 +47,10 @@ export const PostsStore = signalStore(
 
       setLoading(isLoading: boolean): void {
         patchState(store, { isLoading });
+      },
+
+      setSearchQuery(searchQuery: string): void {
+        patchState(store, { searchQuery });
       },
 
       createPost(post: Post): void {

@@ -7,6 +7,8 @@
     <app-health-badge />
   </header>
 
+  <app-post-search />
+
   @if (loading()) {
     <p class="status">{{ 'NOTES.PAGE.LOADING' | transloco }}</p>
   }
@@ -36,7 +38,9 @@
           </div>
         </li>
       } @empty {
-        <li class="empty">{{ 'NOTES.PAGE.EMPTY' | transloco }}</li>
+        <li class="empty">
+          {{ (searchQuery().trim() ? 'NOTES.SEARCH.EMPTY' : 'NOTES.PAGE.EMPTY') | transloco }}
+        </li>
       }
     </ul>
   }

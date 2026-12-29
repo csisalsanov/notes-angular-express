@@ -19,11 +19,14 @@ const note: Note = {
 describe('NotesList', () => {
   const store = {
     items: signal<Note[]>([note]),
+    filteredItems: signal<Note[]>([note]),
+    searchQuery: signal(''),
     isLoading: signal(false),
     loadPosts: jest.fn(),
     toggleFavourite: jest.fn(),
     deletePost: jest.fn(),
     setLoading: jest.fn(),
+    setSearchQuery: jest.fn(),
     createPost: jest.fn(),
     notesCount: signal(1),
   };

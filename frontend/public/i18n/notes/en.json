@@ -5,6 +5,12 @@
     "LOADING": "Loading notes...",
     "EMPTY": "No notes yet."
   },
+  "SEARCH": {
+    "LABEL": "Search notes by title",
+    "PLACEHOLDER": "Search notes by title...",
+    "CLEAR": "Clear search",
+    "EMPTY": "No notes match your search."
+  },
   "CARD": {
     "FAVOURITE_ADD": "Add to favourites",
     "FAVOURITE_ACTIVE": "In favourites",

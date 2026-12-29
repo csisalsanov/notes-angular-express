@@ -1,0 +1,28 @@
+<div class="post-search">
+  <p-iconfield>
+    <p-inputicon>
+      <i class="pi pi-search"></i>
+    </p-inputicon>
+    <input
+      pInputText
+      type="text"
+      class="post-search-input"
+      [ngModel]="store.searchQuery()"
+      (ngModelChange)="store.setSearchQuery($event)"
+      [placeholder]="'NOTES.SEARCH.PLACEHOLDER' | transloco"
+      [attr.aria-label]="'NOTES.SEARCH.LABEL' | transloco"
+    />
+    @if (store.searchQuery()) {
+      <p-inputicon>
+        <button
+          type="button"
+          class="clear-search-button"
+          (click)="store.setSearchQuery('')"
+          [attr.aria-label]="'NOTES.SEARCH.CLEAR' | transloco"
+        >
+          <i class="pi pi-times"></i>
+        </button>
+      </p-inputicon>
+    }
+  </p-iconfield>
+</div>

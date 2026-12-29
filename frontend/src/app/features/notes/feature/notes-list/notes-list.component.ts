@@ -4,11 +4,12 @@ import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
 import { provideTranslocoScope, TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { ConfirmationModal } from '../../../../shared/confirmation-modal/confirmation-modal.component';
 import { HealthBadge } from '../../../../shared/health-badge/health-badge.component';
+import { PostSearchComponent } from '../../ui/post-search/post-search.component';
 import { PostsStore } from '../../data-access/posts.store';
 
 @Component({
   selector: 'app-notes-list',
-  imports: [DatePipe, NgClass, HealthBadge, TranslocoPipe],
+  imports: [DatePipe, NgClass, HealthBadge, PostSearchComponent, TranslocoPipe],
   templateUrl: './notes-list.template.html',
   styleUrl: './notes-list.component.scss',
   providers: [DialogService, provideTranslocoScope('NOTES')],
@@ -18,7 +19,8 @@ export class NotesList implements OnInit {
   private readonly dialogService = inject(DialogService);
   private readonly transloco = inject(TranslocoService);
 
-  readonly notes = this.store.items;
+  readonly notes = this.store.filteredItems;
+  readonly searchQuery = this.store.searchQuery;
   readonly loading = this.store.isLoading;
   private dialogRef: DynamicDialogRef | null = null;
 

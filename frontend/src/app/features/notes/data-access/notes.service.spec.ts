@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { NotesService } from './notes.service';
-import { Note } from '../models/note.model';
+import { Note } from './note.model';
 
 const note: Note = {
   id: 'note-1',
