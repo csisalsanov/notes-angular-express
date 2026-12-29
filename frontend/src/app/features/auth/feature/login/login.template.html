@@ -11,8 +11,8 @@
     <form class="login-form" [formGroup]="form" (ngSubmit)="isRegisterPageVisible() ? register() : login()">
       <div class="form-group">
         <label for="username">{{ 'AUTH.LOGIN.USERNAME' | transloco }}</label>
-        <p-iconField>
-          <p-inputIcon class="pi pi-user" />
+        <p-iconfield>
+          <p-inputicon class="pi pi-user" />
           <input
             formControlName="username"
             pInputText
@@ -21,7 +21,7 @@
             [placeholder]="'AUTH.LOGIN.USERNAME_PLACEHOLDER' | transloco"
             size="large"
           />
-        </p-iconField>
+        </p-iconfield>
       </div>
 
       <div class="form-group">
